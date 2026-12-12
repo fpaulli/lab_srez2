@@ -136,13 +136,25 @@ Docker Compose описывает несколько взаимосвязанн�
 ## 10. Вывод
 В ходе лабораторной работы разработано Python-приложение, публикующее пользовательские метрики Prometheus четырёх типов/назначений, настроен сбор данных Prometheus через Docker Compose и подготовлена визуализация в Grafana. Настроены PromQL-запросы для текущих значений, скорости событий, процентиля длительности операций и прироста счётчика. Дополнительная панель отображает число событий за последние пять минут.
 
-## 11. Скриншоты для сдачи
-1. `docker compose ps` — видны все три запущенных контейнера.
-2. Браузер `http://localhost:8000/metrics` — видны пользовательские метрики.
-3. Prometheus → Status → Targets — `monitoring-lab-app` в состоянии `UP`.
-4. Выполненный запрос в Prometheus, например `lab_temperature_celsius`.
-5. Grafana — успешное подключение источника данных Prometheus (при необходимости покажите страницу Data sources).
-6. Дашборд Monitoring Lab — видны названия и значения всех шести панелей.
+## Скриншоты
+
+### 1. Запущенные контейнеры Docker Compose
+![Docker Compose PS](screenshots/01-docker-compose-ps.png)
+
+### 2. Метрики Python-приложения
+![App Metrics](screenshots/02-app-metrics.png)
+
+### 3. Проверка Prometheus Targets (UP)
+![Prometheus Targets](screenshots/03-prometheus-targets-UP.png)
+
+### 4. Выполнение PromQL-запроса
+![Prometheus Query](screenshots/04-prometheus-query.png)
+
+### 5. Подключение Prometheus к Grafana
+![Grafana Datasource](screenshots/05-grafana-datasource.png)
+
+### 6. Итоговый дашборд Grafana
+![Grafana Dashboard](screenshots/06-grafana-dashboard.png)
 
 ## 12. Остановка стенда
 ```bash
@@ -153,3 +165,4 @@ docker compose down
 docker compose down -v
 ```
 Команда `down -v` удаляет тома Prometheus и Grafana, включая сохранённые данные.
+
